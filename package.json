@@ -1,0 +1,162 @@
+{
+  "name": "vscode-markdown-rich-diff",
+  "displayName": "Markdown Rich Diff",
+  "description": "GitHub-style rendered, semantic diff for Markdown files.",
+  "version": "0.1.0",
+  "publisher": "csim",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/csim/vscode-markdown-rich-diff.git"
+  },
+  "bugs": {
+    "url": "https://github.com/csim/vscode-markdown-rich-diff/issues"
+  },
+  "homepage": "https://github.com/csim/vscode-markdown-rich-diff#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "SCM Providers"
+  ],
+  "keywords": [
+    "markdown",
+    "diff",
+    "git",
+    "rich diff",
+    "github"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "markdownRichDiff.openCompare",
+        "title": "Markdown Rich Diff: Open Rich Diff",
+        "category": "Markdown Rich Diff"
+      },
+      {
+        "command": "markdownRichDiff.switchFromTextDiff",
+        "title": "Switch to Rich Diff",
+        "category": "Markdown Rich Diff",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "markdownRichDiff.openFromScm",
+        "title": "Open Rich Diff",
+        "category": "Markdown Rich Diff"
+      },
+      {
+        "command": "markdownRichDiff.toggleViewMode",
+        "title": "Toggle Side-by-Side / Inline",
+        "category": "Markdown Rich Diff"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "markdownRichDiff.openCompare",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "markdownRichDiff.switchFromTextDiff",
+          "when": "false"
+        },
+        {
+          "command": "markdownRichDiff.openFromScm",
+          "when": "false"
+        },
+        {
+          "command": "markdownRichDiff.toggleViewMode",
+          "when": "markdownRichDiff.panelActive"
+        }
+      ],
+      "scm/resourceState/context": [
+        {
+          "command": "markdownRichDiff.openFromScm",
+          "when": "scmProvider == git && scmResourceGroup =~ /workingTree|index|merge/ && resourceExtname == .md",
+          "group": "navigation@10"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "markdownRichDiff.switchFromTextDiff",
+          "when": "isInDiffEditor && resourceExtname == .md",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "markdownRichDiff.switchFromTextDiff",
+        "key": "ctrl+shift+m",
+        "mac": "cmd+shift+m",
+        "when": "isInDiffEditor && resourceExtname == .md"
+      }
+    ],
+    "configuration": {
+      "title": "Markdown Rich Diff",
+      "properties": {
+        "markdownRichDiff.viewMode": {
+          "type": "string",
+          "enum": ["side-by-side", "inline"],
+          "default": "side-by-side",
+          "description": "Layout used to render the rich diff."
+        },
+        "markdownRichDiff.theme": {
+          "type": "string",
+          "enum": ["auto", "light", "dark", "github-light", "github-dark"],
+          "default": "auto",
+          "description": "Visual theme for the rendered markdown. 'auto' follows VS Code's color theme."
+        },
+        "markdownRichDiff.useAsDefaultForMdDiff": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show a prompt to switch to rich diff whenever a text diff editor opens on a .md file."
+        },
+        "markdownRichDiff.diffGranularity": {
+          "type": "string",
+          "enum": ["block", "inline"],
+          "default": "inline",
+          "description": "'block' = highlight whole changed blocks. 'inline' = additionally highlight word-level changes within paragraphs."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && node esbuild.js --production",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src --ext ts",
+    "test": "node test/smoke.js",
+    "test:compile": "tsc -p ./",
+    "vsce:package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/diff": "^5.2.0",
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.24.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "diff": "^7.0.0",
+    "github-markdown-css": "^5.7.0",
+    "hast-util-to-html": "^9.0.3",
+    "mdast-util-from-markdown": "^2.0.2",
+    "mdast-util-gfm": "^3.0.0",
+    "mdast-util-to-hast": "^13.2.0",
+    "micromark-extension-gfm": "^3.0.0",
+    "unist-util-visit": "^5.0.0"
+  }
+}
